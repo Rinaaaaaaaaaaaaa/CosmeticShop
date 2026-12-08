@@ -1,49 +1,99 @@
-# Laba4KR
+# CosmeticShop — «Магазин косметики с учётом продаж товаров»
 
-WPF-приложение: авторизация пользователей и список товаров (добавление, редактирование, удаление, поиск).
+Курсовой проект по дисциплине «Разработка программных модулей».
 
-## Что нужно установить
+WPF-приложение для продавца косметического магазина: каталог товаров, карточка товара, оформление продажи со списанием остатков, отчёты по остаткам и срокам годности, импорт товаров из CSV.
 
-- **Windows 10/11**
-- **.NET 9 SDK** — https://dotnet.microsoft.com/download (включает рантайм для WPF)
-- **SQL Server Express + SSMS** (или любой локальный SQL Server + sqlcmd)
-- **Git**
+## Технологии
 
-## Подготовка базы данных
+- .NET 8, C# 12
+- WPF
+- MVVM: CommunityToolkit.Mvvm
+- Entity Framework Core 8 + SQLite
+- xUnit для unit-тестов
 
-1. В SSMS создать базу данных `Lab3_Shop_Makarov`
-2. Выполнить скрипт `BD.sql` в контексте этой базы
+## Возможности
 
-Или из командной строки:
+- Каталог товаров с поиском и фильтрами по категории, бренду и наличию на складе.
+- Добавление, редактирование и удаление товаров.
+- Карточка товара: цена, остаток, срок годности, единица измерения, описание.
+- Оформление продажи: выбор товаров, количества, даты и комментария; автоматическое списание остатков в транзакции.
+- Отчёты: заканчивающиеся остатки и товары с истекающим сроком годности.
+- Импорт товаров из CSV-файла с пропуском ошибочных строк.
+- Валидация ввода и понятные сообщения об ошибках.
+- Unit-тесты для сервисов каталога, продаж, отчётов и CSV-импорта.
 
-```bat
-sqlcmd -S .\SQLEXPRESS -E -Q "CREATE DATABASE Lab3_Shop_Makarov"
-sqlcmd -S .\SQLEXPRESS -E -d Lab3_Shop_Makarov -i BD.sql
-```
+## Требования
 
-> Если SQL Server стоит не на `.\SQLEXPRESS`, поменять строку подключения в `Data/ShopDbContext.cs` (метод `OnConfiguring`).
+- Windows 10/11
+- .NET 8 SDK
+- Git
+
+Отдельная СУБД не нужна: используется файл SQLite.
 
 ## Запуск
 
 ```bat
-git clone https://github.com/korolevaVE/Laba4KR.git
-cd Laba4KR
-dotnet run
+git clone <URL-репозитория>
+cd CosmeticShop
+dotnet run --project CosmeticShop/CosmeticShop.csproj
 ```
 
-Либо открыть папку проекта в Visual Studio и нажать F5.
+При первом запуске база `cosmeticshop.db` создаётся автоматически в папке пользователя:
 
-## Учётные записи
+```text
+%LOCALAPPDATA%\CosmeticShop\cosmeticshop.db
+```
 
-| Роль | Логин | Пароль |
-|---|---|---|
-| Администратор | 94d5ous@gmail.com | uzWC67 |
-| Администратор | uth4iz@mail.com | 2L6KZG |
-| Администратор | yzls62@outlook.com | JlFRCZ |
-| Менеджер | 1diph5e@tutanota.com | 8ntwUp |
-| Менеджер | tjde7c@yahoo.com | YOyhfR |
-| Менеджер | wpmrc3do@tutanota.com | RSbvHv |
-| Авторизированный клиент | 5d4zbu@tutanota.com | rwVDh9 |
-| Авторизированный клиент | ptec8ym@yahoo.com | LdNyos |
-| Авторизированный клиент | 1qz4kw@mail.com | gynQMT |
-| Авторизированный клиент | 4np6se@mail.com | AtnDjr |
+## Тесты
+
+```bat
+dotnet test CosmeticShop.sln
+```
+
+## Публикация
+
+Обычная публикация:
+
+```bat
+dotnet publish CosmeticShop/CosmeticShop.csproj -c Release
+```
+
+Публикация под Windows x64:
+
+```bat
+dotnet publish CosmeticShop/CosmeticShop.csproj -c Release -r win-x64 --self-contained true
+```
+
+## Формат CSV для импорта
+
+Поддерживаются заголовки на русском или английском, разделитель `;` или `,`.
+
+```csv
+Name;Category;Brand;Article;Description;Price;StockQuantity;ExpiryDate;Unit
+Крем для лица;Уход за лицом;Nivea;N-100;Увлажняющий крем;450;10;31.12.2027;шт
+```
+
+Обязательные поля: название, категория, бренд, цена, остаток. Дата окончания срока годности необязательна.
+
+## Структура проекта
+
+```text
+CosmeticShop/
+  App.xaml                 запуск приложения и стили
+  MainWindow.xaml          главный экран каталога
+  Models/                  Product, Sale, SaleItem
+  Data/                    ShopDbContext, DatabaseInitializer
+  Services/                ProductService, SaleService, ReportService, CsvImportService
+  ViewModels/              MVVM ViewModels
+  Views/                   окна карточки товара, продажи и отчётов
+CosmeticShop.Tests/        xUnit-тесты критической логики
+legacy/                    предыдущая версия лабораторной работы, сохранена для истории
+```
+
+## Документация
+
+- `docs/superpowers/specs/2026-12-09-cosmetic-shop-design.md` — дизайн проекта.
+- `docs/superpowers/plans/2026-12-09-cosmetic-shop-implementation.md` — план реализации.
+- `docs/database-schema.md` — схема базы данных.
+- `docs/architecture.md` — архитектура MVVM и поток данных.
