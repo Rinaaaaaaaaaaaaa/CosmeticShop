@@ -1,23 +1,50 @@
-﻿using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+﻿using System.Windows;
+using CosmeticShop.Data;
+using CosmeticShop.Models;
+using CosmeticShop.ViewModels;
+using CosmeticShop.Views;
 
 namespace CosmeticShop;
 
-/// <summary>
-/// Interaction logic for MainWindow.xaml
-/// </summary>
 public partial class MainWindow : Window
 {
+    private readonly ShopDbContext _db;
+    private readonly MainViewModel _viewModel;
+
     public MainWindow()
     {
         InitializeComponent();
+        _db = DatabaseInitializer.CreateContext();
+        _viewModel = new MainViewModel(_db);
+        DataContext = _viewModel;
+
+        _viewModel.ProductEditorRequested += OnProductEditorRequested;
+        _viewModel.SaleRequested += OnSaleRequested;
+        _viewModel.ReportsRequested += OnReportsRequested;
+        Closed += (_, _) => _db.Dispose();
+    }
+
+    private void OnProductEditorRequested(object? sender, Product? product)
+    {
+        var window = new ProductEditWindow(product);
+        if (window.ShowDialog() == true)
+        {
+            _viewModel.RefreshCommand.Execute(null);
+        }
+    }
+
+    private void OnSaleRequested(object? sender, EventArgs e)
+    {
+        var window = new SaleWindow();
+        if (window.ShowDialog() == true)
+        {
+            _viewModel.RefreshCommand.Execute(null);
+        }
+    }
+
+    private void OnReportsRequested(object? sender, EventArgs e)
+    {
+        var window = new ReportsWindow();
+        window.ShowDialog();
     }
 }

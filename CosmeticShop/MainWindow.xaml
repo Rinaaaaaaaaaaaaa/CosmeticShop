@@ -3,10 +3,76 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:CosmeticShop"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Магазин косметики" Width="1280" Height="720"
+        MinWidth="1280" MinHeight="720" Background="#F7F4EF">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
 
+        <DockPanel Margin="0,0,0,14">
+            <StackPanel>
+                <TextBlock Text="Магазин косметики" FontSize="28" FontWeight="Bold" Foreground="#3B2F2F" />
+                <TextBlock Text="Каталог товаров, продажи и контроль сроков годности" Foreground="#7A6A66" />
+            </StackPanel>
+        </DockPanel>
+
+        <Border Grid.Row="1" Background="White" CornerRadius="10" Padding="14" Margin="0,0,0,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                         ToolTip="Поиск по названию, категории, бренду или артикулу" />
+                <ComboBox Grid.Column="2" ItemsSource="{Binding Categories}"
+                          SelectedItem="{Binding SelectedCategory}" />
+                <ComboBox Grid.Column="4" ItemsSource="{Binding Brands}"
+                          SelectedItem="{Binding SelectedBrand}" />
+                <CheckBox Grid.Column="6" Content="Только в наличии" VerticalAlignment="Center"
+                          IsChecked="{Binding InStockOnly}" Margin="14,0,0,0" />
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Background="White" CornerRadius="10" Padding="10">
+            <DataGrid ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}"
+                      AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal" RowHeight="38">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Товар" Binding="{Binding Name}" Width="*" />
+                    <DataGridTextColumn Header="Категория" Binding="{Binding Category}" Width="140" />
+                    <DataGridTextColumn Header="Бренд" Binding="{Binding Brand}" Width="130" />
+                    <DataGridTextColumn Header="Артикул" Binding="{Binding Article}" Width="100" />
+                    <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat='{}{0:0.##} ₽'}" Width="100" />
+                    <DataGridTextColumn Header="Остаток" Binding="{Binding StockQuantity}" Width="90" />
+                    <DataGridTextColumn Header="Годен до" Binding="{Binding ExpiryDate, StringFormat='{}{0:dd.MM.yyyy}'}" Width="110" />
+                    <DataGridTextColumn Header="Ед." Binding="{Binding Unit}" Width="60" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <DockPanel Grid.Row="3" Margin="0,14,0,0">
+            <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" Foreground="#5F4B48" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Добавить" Command="{Binding AddProductCommand}" Margin="0,0,8,0" />
+                <Button Content="Изменить" Command="{Binding EditProductCommand}" Margin="0,0,8,0" />
+                <Button Content="Удалить" Command="{Binding DeleteProductCommand}" Margin="0,0,16,0"
+                        Style="{StaticResource DangerButton}" />
+                <Button Content="Импорт CSV" Command="{Binding ImportCsvCommand}" Margin="0,0,8,0" />
+                <Button Content="Продажа" Command="{Binding SellCommand}" Margin="0,0,8,0" />
+                <Button Content="Отчёты" Command="{Binding ReportsCommand}" Margin="0,0,8,0" />
+                <Button Content="Обновить" Command="{Binding RefreshCommand}" />
+            </StackPanel>
+        </DockPanel>
     </Grid>
 </Window>
