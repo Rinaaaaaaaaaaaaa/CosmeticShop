@@ -34,7 +34,7 @@ WPF-приложение для продавца косметического м
 ## Запуск
 
 ```bat
-git clone https://github.com/shabaltasmm-tech/CosmeticShop.git
+git clone https://github.com/Rinaaaaaaaaaaaaa/CosmeticShop.git
 cd CosmeticShop
 dotnet run --project CosmeticShop/CosmeticShop.csproj
 ```
