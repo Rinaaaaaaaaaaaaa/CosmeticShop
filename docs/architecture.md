@@ -4,8 +4,8 @@
 
 ```mermaid
 flowchart LR
-    UI["WPF Views<br/>MainWindow, ProductEditWindow,<br/>SaleWindow, ReportsWindow"]
-    VM["ViewModels<br/>MainViewModel, ProductEditViewModel,<br/>SaleViewModel, ReportsViewModel"]
+    UI["WPF Views<br/>MainWindow, ProductEditWindow,<br/>SaleWindow, SalesHistoryWindow, ReportsWindow"]
+    VM["ViewModels<br/>MainViewModel, ProductEditViewModel,<br/>SaleViewModel, SalesHistoryViewModel, ReportsViewModel"]
     SVC["Services<br/>ProductService, SaleService,<br/>ReportService, CsvImportService"]
     DB[("SQLite<br/>cosmeticshop.db")]
     EF["EF Core<br/>ShopDbContext"]
@@ -25,6 +25,7 @@ XAML-экраны WPF. Содержат только разметку, прив�
 - `MainWindow` — каталог товаров, фильтры, кнопки действий.
 - `Views/ProductEditWindow` — добавление и редактирование товара.
 - `Views/SaleWindow` — оформление продажи.
+- `Views/SalesHistoryWindow` — история продаж за выбранный период и состав выбранной продажи.
 - `Views/ReportsWindow` — отчёты по остаткам и срокам годности.
 
 ### ViewModels
@@ -36,7 +37,7 @@ XAML-экраны WPF. Содержат только разметку, прив�
 Тестируемая бизнес-логика без зависимости от WPF:
 
 - `ProductService` — CRUD товаров и фильтрация каталога.
-- `SaleService` — создание продажи, проверка остатков, транзакционное списание.
+- `SaleService` — создание продажи, проверка остатков, транзакционное списание, запросы истории и деталей продаж.
 - `ReportService` — выборки для отчётов.
 - `CsvImportService` — разбор CSV и импорт товаров через `ProductService`.
 
