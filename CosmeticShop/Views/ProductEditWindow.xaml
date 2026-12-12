@@ -80,7 +80,8 @@
             <Button Content="Удалить" Click="Delete_Click" Margin="0,0,12,0"
                     Visibility="{Binding IsEdit, Converter={StaticResource BoolToVisibility}}"
                     Style="{StaticResource DangerButton}" />
-            <Button Content="Отмена" Click="Cancel_Click" Margin="0,0,12,0" />
+            <Button Content="Отмена" Click="Cancel_Click" Margin="0,0,12,0"
+                    Style="{StaticResource SecondaryButton}" />
             <Button Content="Сохранить" Click="Save_Click" IsDefault="True" />
         </StackPanel>
     </Grid>

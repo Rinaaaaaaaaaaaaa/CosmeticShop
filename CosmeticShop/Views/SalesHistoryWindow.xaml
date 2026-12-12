@@ -57,7 +57,7 @@
 
         <DockPanel Grid.Row="2" Margin="0,14,0,0">
             <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" />
-            <Button Content="Закрыть" HorizontalAlignment="Right" Click="CloseButton_Click" />
+            <Button Content="Закрыть" HorizontalAlignment="Right" Click="CloseButton_Click" Style="{StaticResource SecondaryButton}" />
         </DockPanel>
     </Grid>
 </Window>
