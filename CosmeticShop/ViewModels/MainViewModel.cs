@@ -39,6 +39,7 @@ public partial class MainViewModel : ObservableObject
 
     public event EventHandler<Product?>? ProductEditorRequested;
     public event EventHandler? SaleRequested;
+    public event EventHandler? SalesHistoryRequested;
     public event EventHandler? ReportsRequested;
 
     public MainViewModel(ShopDbContext db)
@@ -161,6 +162,9 @@ public partial class MainViewModel : ObservableObject
 
     [RelayCommand]
     private void Sell() => SaleRequested?.Invoke(this, EventArgs.Empty);
+
+    [RelayCommand]
+    private void SalesHistory() => SalesHistoryRequested?.Invoke(this, EventArgs.Empty);
 
     [RelayCommand]
     private void Reports() => ReportsRequested?.Invoke(this, EventArgs.Empty);

@@ -20,6 +20,7 @@ public partial class MainWindow : Window
 
         _viewModel.ProductEditorRequested += OnProductEditorRequested;
         _viewModel.SaleRequested += OnSaleRequested;
+        _viewModel.SalesHistoryRequested += OnSalesHistoryRequested;
         _viewModel.ReportsRequested += OnReportsRequested;
         Closed += (_, _) => _db.Dispose();
     }
@@ -40,6 +41,12 @@ public partial class MainWindow : Window
         {
             _viewModel.RefreshCommand.Execute(null);
         }
+    }
+
+    private void OnSalesHistoryRequested(object? sender, EventArgs e)
+    {
+        var window = new SalesHistoryWindow();
+        window.ShowDialog();
     }
 
     private void OnReportsRequested(object? sender, EventArgs e)

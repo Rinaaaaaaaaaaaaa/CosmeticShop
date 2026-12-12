@@ -70,6 +70,7 @@
                         Style="{StaticResource DangerButton}" />
                 <Button Content="Импорт CSV" Command="{Binding ImportCsvCommand}" Margin="0,0,8,0" />
                 <Button Content="Продажа" Command="{Binding SellCommand}" Margin="0,0,8,0" />
+                <Button Content="История продаж" Command="{Binding SalesHistoryCommand}" Margin="0,0,8,0" />
                 <Button Content="Отчёты" Command="{Binding ReportsCommand}" Margin="0,0,8,0" />
                 <Button Content="Обновить" Command="{Binding RefreshCommand}" />
             </StackPanel>

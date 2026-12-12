@@ -65,4 +65,33 @@ public class SaleService
         transaction.Commit();
         return sale;
     }
+
+    public List<Sale> GetSales(DateTime? from = null, DateTime? to = null)
+    {
+        var query = _db.Sales
+            .Include(s => s.Items)
+            .AsQueryable();
+
+        if (from.HasValue)
+        {
+            var start = from.Value.Date;
+            query = query.Where(s => s.SaleDate >= start);
+        }
+
+        if (to.HasValue)
+        {
+            var end = to.Value.Date;
+            query = query.Where(s => s.SaleDate <= end);
+        }
+
+        return query
+            .OrderByDescending(s => s.SaleDate)
+            .ThenByDescending(s => s.Id)
+            .ToList();
+    }
+
+    public Sale? GetSaleDetails(int saleId)
+        => _db.Sales
+            .Include(s => s.Items)
+            .FirstOrDefault(s => s.Id == saleId);
 }
