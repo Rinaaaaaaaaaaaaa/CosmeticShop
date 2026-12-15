@@ -98,3 +98,4 @@ legacy/                    предыдущая версия лаборатор�
 - `docs/superpowers/plans/2026-12-09-cosmetic-shop-implementation.md` — план реализации.
 - `docs/database-schema.md` — схема базы данных.
 - `docs/architecture.md` — архитектура MVVM и поток данных.
+- `docs/presentation.md` — доклад на 7 минут, сценарий демонстрации и ответы на вопросы.
